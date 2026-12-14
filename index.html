@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>CT5-V Blackwing · 3D 互动展厅</title>
+    <meta name="theme-color" content="#0e1013" />
+    <meta
+      name="description"
+      content="360° 探索凯迪拉克 CT5-V Blackwing，定制九种车色与漆面，进入座舱，分享你的配置。独立 3D 可视化作品。"
+    />
+    <meta property="og:title" content="CT5-V Blackwing · 3D 互动展厅" />
+    <meta
+      property="og:image"
+      content="https://x-xin23.github.io/ct5-blackwing/img/cover.jpg"
+    />
+    <meta
+      property="og:description"
+      content="旋转车身、定制漆面、进入驾驶席。"
+    />
+    <link rel="icon" href="./crest.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preload" href="./img/set0.webp" as="image" />
+  </head>
+  <body>
+    <header>
+      <button id="about" title="车型信息" aria-label="凯迪拉克，车型信息">
+        <img src="./crest.svg" alt="" /><span>CADILLAC</span>
+      </button>
+      <nav aria-label="展示模式">
+        <button data-tab="exterior">外观</button
+        ><button data-tab="interior">内饰</button
+        ><button data-tab="gallery">图集</button>
+      </nav>
+      <div class="actions">
+        <button
+          data-icon="maximize"
+          id="full"
+          title="全屏"
+          aria-label="全屏"
+        ></button
+        ><button id="share" data-icon="share-2" aria-label="分享配置">
+          <span>分享配置</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="stage">
+        <div id="scene"></div>
+        <div class="title">
+          <div class="overline">2026 <i></i> V-SERIES</div>
+          <h1>CT5-V</h1>
+          <div class="version">
+            <svg width="46" height="16" viewBox="0 0 92 30" aria-hidden="true">
+              <path fill="#ddd" d="M0 3H10L18 19 30 6H90L67 27H12Z" />
+              <path fill="#16181c" d="M14 24 31 8H85L66 24Z" />
+              <path fill="#2282c3" d="M34 9H47L39 16H26ZM30 17H44L36 23H23Z" />
+              <path fill="#f3c457" d="M49 9H62L54 16H41ZM46 17H59L52 23H38Z" />
+              <path
+                fill="#d83438"
+                d="M64 9H80L72 16H56ZM61 17H71L64 23H54Z"
+              /></svg
+            >BLACKWING
+          </div>
+        </div>
+        <div id="tools">
+          <button id="light" aria-label="车灯" title="车灯">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M13 5.2C17.5 5.2 22 8.1 22 12s-4.5 6.8-9 6.8c-3 0-3-13.6 0-13.6Z M2 7h5M1 11h6M1 15h6M2 19h5"
+              />
+            </svg>
+          </button>
+          <button
+            id="capture"
+            data-icon="camera"
+            aria-label="保存高清图片"
+            title="保存高清图片"
+          ></button>
+          <button
+            id="focus"
+            data-icon="eye-off"
+            aria-label="隐藏面板"
+            title="隐藏面板"
+          ></button>
+          <button
+            id="reset"
+            data-icon="rotate-ccw"
+            aria-label="重置视角"
+            title="重置视角"
+          ></button>
+        </div>
+        <button id="resume" data-icon="eye" aria-label="显示面板">
+          显示面板
+        </button>
+        <div id="dock">
+          <button id="spin" data-icon="play"><span>360° 环绕</span></button>
+          <div id="angles">
+            <button
+              data-icon="chevron-left"
+              id="prev"
+              aria-label="上个视角"
+            ></button>
+            <div id="shots"></div>
+            <button
+              data-icon="chevron-right"
+              id="next"
+              aria-label="下个视角"
+            ></button>
+          </div>
+          <button id="spec" data-icon="info">车型信息</button>
+        </div>
+        <div id="load">
+          <img src="./img/cover.jpg" alt="黑色 CT5-V Blackwing 前侧" />
+          <div>
+            <p><span id="phase">加载 3D 模型</span><span id="pct"></span></p>
+            <progress max="100" value="0"></progress>
+            <div id="fallback" hidden>
+              <button id="retry">重新加载</button
+              ><button id="browse">浏览高清图集</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="settings">
+        <div class="paintGroup">
+          <h2>车身颜色 <span id="paintText"></span></h2>
+          <div id="paint"></div>
+        </div>
+        <div class="finishGroup">
+          <h2>
+            漆面质感<button data-icon="sliders-horizontal" id="fine">
+              微调
+            </button>
+          </h2>
+          <div id="surface">
+            <button>原厂</button><button>哑光</button><button>缎面</button
+            ><button>亮光</button>
+          </div>
+        </div>
+        <div class="setGroup">
+          <h2>环境光</h2>
+          <div id="env">
+            <button data-icon="sun">影棚</button
+            ><button data-icon="sunset">日光</button
+            ><button data-icon="moon">夜幕</button>
+          </div>
+        </div>
+        <div id="insidePanel">
+          <h2>座舱视角</h2>
+          <div id="positions"></div>
+        </div>
+        <div id="insideLights">
+          <h2>座舱照明</h2>
+          <label
+            >车内补光<input
+              id="fill"
+              type="range"
+              min="0"
+              max="200"
+              value="100" /><output></output
+          ></label>
+          <label
+            >屏幕亮度<input
+              id="screen"
+              type="range"
+              min="0"
+              max="200"
+              value="100" /><output></output
+          ></label>
+        </div>
+      </section>
+      <section id="gallery" hidden>
+        <div class="galleryMain">
+          <button
+            id="left"
+            data-icon="chevron-left"
+            aria-label="上一张"
+          ></button>
+          <img id="photo" alt="展示图" /><button
+            id="right"
+            data-icon="chevron-right"
+            aria-label="下一张"
+          ></button>
+        </div>
+        <div id="legend">
+          <span id="index"></span><b id="caption"></b
+          ><a id="download" data-icon="download" download>保存图片</a>
+        </div>
+        <div id="film"></div>
+      </section>
+    </main>
+    <dialog id="adjust">
+      <h3>
+        漆面微调<button data-close data-icon="x" aria-label="关闭"></button>
+      </h3>
+      <div id="sample">
+        <input type="color" id="color" aria-label="自选颜色" />
+        <div id="sampleText"></div>
+        <span id="hex"></span>
+      </div>
+      <label
+        >光泽度<input
+          type="range"
+          id="shine"
+          min="0"
+          max="100" /><output></output
+      ></label>
+      <label
+        >金属感<input
+          type="range"
+          id="metal"
+          min="0"
+          max="100" /><output></output
+      ></label>
+      <footer>
+        <button id="factory">恢复默认黑色</button
+        ><button data-close class="primary">完成</button>
+      </footer>
+    </dialog>
+    <dialog id="shareBox">
+      <h3>
+        分享配置<button data-close data-icon="x" aria-label="关闭"></button>
+      </h3>
+      <div id="qr"></div>
+      <p id="summary"></p>
+      <div class="url">
+        <input id="url" readonly aria-label="分享链接" /><button
+          id="copy"
+          data-icon="copy"
+        >
+          复制链接
+        </button>
+      </div>
+      <button id="native" class="primary" hidden>系统分享</button>
+    </dialog>
+    <dialog id="info">
+      <h3>
+        2026 CT5-V Blackwing<button
+          data-close
+          data-icon="x"
+          aria-label="关闭"
+        ></button>
+      </h3>
+      <img loading="lazy" src="./img/cover.jpg" alt="CT5-V Blackwing" />
+      <dl>
+        <dt>参考车型</dt>
+        <dd>美规四门高性能轿车</dd>
+        <dt>变速箱</dt>
+        <dd>六速手动</dd>
+        <dt>车长</dt>
+        <dd>4,950 mm</dd>
+        <dt>车宽（含后视镜）</dt>
+        <dd>2,040 mm</dd>
+        <dt>轴距</dt>
+        <dd>2,946 mm</dd>
+      </dl>
+      <p>
+        独立制作的 3D
+        展示作品，与凯迪拉克官方无关联。模型按公开资料重建，色名参考美规配置器，车漆与内饰为视觉模拟。深海蓝为
+        Deep Ocean 套件专属色。
+      </p>
+      <a
+        href="https://www.cadillac.com/sedans/ct5-v-blackwing"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-icon="arrow-up-right"
+        >查看官方车型资料</a
+      >
+    </dialog>
+    <dialog id="snapshot">
+      <h3>
+        保存高清图片<button data-close data-icon="x" aria-label="关闭"></button>
+      </h3>
+      <img id="preview" alt="当前 3D 视角" /><a
+        id="save"
+        class="primary"
+        data-icon="download"
+        download="CT5-Blackwing.png"
+        >下载 PNG</a
+      >
+    </dialog>
+    <div id="toast" role="status"></div>
+    <noscript
+      >请启用 JavaScript 以浏览 3D 车型。<a href="./img/cover.jpg"
+        >查看车辆图片</a
+      ></noscript
+    >
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
